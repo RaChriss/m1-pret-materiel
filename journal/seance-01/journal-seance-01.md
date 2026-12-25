@@ -35,9 +35,9 @@ Une ligne par étape, remplie pendant le travail.
 |21:05 | 1 |creation de la page. ajout des attribut manquant et creation des 3 autres equipements | | |
 |21:30 | 2 |copier et changer la partie <main> de la page liste par le formulaire d'ajout. ajout des equipement dans la liste et les attribut des balises | | |
 |22:00 | 3 |ajout de bootstrap dans les pages liste et formulaire : navigation, tableau, pastilles pour les etats, boutons, champs du formulaire et pied de page |la couleur warning de bootstrap est jaune et non orange |modifier la couleur de text-bg-warning dans style.css |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+|22:50 | 4 |capture des ecran dans les dimensions demandes | | |
+|22:51 | 5 |creation de la page detail a partir de la maquette : lien de retour, carte de l'equipement avec son etat, bouton emprunter vers le formulaire et historique des prets | | |
+|23:20 | 6 |defi A : ajout du theme sombre avec l'aide de l'IA. bouton « Changer de theme » dans la navigation des pages liste, formulaire et detail, et fichier js/theme.js qui change data-bs-theme et garde le choix dans localStorage | | |
 
 ### Questions posées par le TP
 
@@ -81,19 +81,10 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-01/captures/`) :
-- **Limites constatées** :
-
-Pour le défi C (Tailwind), complétez la comparaison :
-
-| Critère | Bootstrap | Tailwind |
-|---|---|---|
-| Nombre de classes sur la page liste | | |
-| Lisibilité du HTML | | |
-| Rapidité pour obtenir un premier résultat | | |
-| Liberté de personnalisation | | |
+- **Défi choisi** : A, thème sombre
+- **Démarche suivie** :ajout d'un bouton « Changer de theme » dans la navigation des 3 pages. Au clic, js/theme.js change data-bs-theme sur la balise html et garde le choix dans localStorage.
+- **Résultat** (captures dans `journal/seance-01/captures/`) : le thème change dans les deux sens et reste le même d'une page à l'autre. Captures : `defi-a-liste-sombre.png`, `defi-a-formulaire-sombre.png` et `defi-a-detail-sombre.png`.
+- **Limites constatées** : le contour bleu des boutons « Voir » est moins contrasté sur fond sombre. Le thème du système n'est pas pris en compte : la première visite est toujours en clair.
 
 ---
 
