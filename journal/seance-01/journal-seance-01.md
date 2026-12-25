@@ -18,11 +18,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | X | ☐ |
+| Formulaire HTML | ☐ | ☐ | X | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | X | ☐ |
+| Grille Bootstrap | ☐ | ☐ | X | ☐ |
+| Tests responsive | ☐ | X | ☐ | ☐ |
 
 ---
 
@@ -32,9 +32,9 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
+|21:05 | 1 |creation de la page. ajout des attribut manquant et creation des 3 autres equipements | | |
+|21:30 | 2 |copier et changer la partie <main> de la page liste par le formulaire d'ajout. ajout des equipement dans la liste et les attribut des balises | | |
+|22:00 | 3 |ajout de bootstrap dans les pages liste et formulaire : navigation, tableau, pastilles pour les etats, boutons, champs du formulaire et pied de page |la couleur warning de bootstrap est jaune et non orange |modifier la couleur de text-bg-warning dans style.css |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -51,7 +51,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse :elle se replie en dessous de 768 px, et c'est navbar-expand-md qui commande ce seuil.
 
 ---
 
@@ -61,25 +61,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+- **Partie / niveau** : partie 3, niveau 2
+- **Essai seul avant le prompt** : aucun sur ce point..
+- **Prompt envoyé** : « Comment je fais pour que la navigation se replie sur mobile avec Bootstrap 5 ?»
+- **Réponse retenue** : navbar-expand-md affiche les liens en ligne à partir de 768 px. En dessous, ils sont cachés et le bouton navbar-toggler permet de les ouvrir.
+- **Réponse rejetée ou modifiée** : l'IA citait aussi navbar-expand-lg (seuil à 992 px). Non retenue : la page garde navbar-expand-md.
+- **Vérification effectuée** : test fait a 767 px, le menu est caché et le bouton l'ouvre puis le referme. À 768 px, les liens s'affichent et le bouton disparaît.
+- **Apprentissage** : 
 
 ---
 
@@ -87,7 +75,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| | | |
 
 ---
 
