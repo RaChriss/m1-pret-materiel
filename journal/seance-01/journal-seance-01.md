@@ -88,59 +88,59 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ---
 
-## 6. Auto-évaluation finale (sans IA, de mémoire)
+## 6. Auto-évaluation finale  (sans IA, de mémoire)
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> header : en-tete de la page. nav : liens de navigation. main : contenu principal. footer : pied de page.
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> un clic sur le label active le champ, et un lecteur d'ecran peut lire le nom du champ.
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+> a 500 px la colonne prend toute la largeur. a 900 px elle prend la moitie, car le seuil md est a 768 px.
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+> container a une largeur maximale et reste centre. container-fluid prend toujours toute la largeur.
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> a priorite egale, style.css gagne car il est charge apres bootstrap. mais text-bg-warning utilise !important dans bootstrap, donc il en faut aussi dans style.css.
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+> interet : on va vite et la page est responsive. cout : un fichier en plus a charger, des classes a apprendre et des sites qui se ressemblent.
 
 ---
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
-- **Question à poser en début de séance 2** :
+- **Une notion maintenant claire** : le repli de la navigation avec navbar-expand-md. 
+- **Une notion encore floue** : 
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : 
+- **Part du travail assistée par l'IA** (estimation en %) : environ 30 % : style bootstrap.
+- **Question à poser en début de séance 2** : quand faut-il utiliser !important, et comment l'eviter ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | X | ☐ |
+| Formulaire HTML | ☐ | ☐ | ☐ | X |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | X | ☐ |
+| Grille Bootstrap | ☐ | ☐ | X | ☐ |
+| Tests responsive | ☐ | ☐ | X | ☐ |
 
 ---
 
 ## 8. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
-- [ ] Sources placées dans `seance-01/`, commits poussés
-- [ ] Tag `seance-01` créé et poussé
+- [X] Pages validées sans erreur
+- [X] Numéro ETU renseigné en tête de journal
+- [X] Journal placé dans `journal/seance-01/` du dépôt public
+- [X] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
+- [X] Sources placées dans `seance-01/`, commits poussés
+- [X] Tag `seance-01` créé et poussé
