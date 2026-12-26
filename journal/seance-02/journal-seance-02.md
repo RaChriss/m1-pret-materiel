@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | X | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | X | ☐ |
+| Requêtes préparées | ☐ | ☐ | X | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | X |
+| Échappement et failles XSS | X | ☐ | ☐ | ☐ |
 
 ---
 
@@ -31,7 +31,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 15:15| 1 | creation des fichier et ajout des attribut manquantes, execution de init.php : Base créée : 4 équipements| | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,7 +43,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : la premiere fois , elle cree le fichier pret.sqlite puis le script cree les deux tables et insere les donnees. la seconde fois : le fichier existe deja et le drop table est execute pour supprimer les tables pour ensuite recreer et remplir a nouveau.
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
