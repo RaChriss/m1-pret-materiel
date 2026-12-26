@@ -99,7 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($erreurs === []) {
         if (preterEquipement($pdo, $saisie)) {
-            header('Location: liste.php');
+            header('Location: detail.php?id=' . (int) $saisie['equipement']);
             exit;
         }
         $erreurs[] = "Ce choix n'est plus disponible, prenez-en un autre.";

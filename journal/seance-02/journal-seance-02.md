@@ -39,6 +39,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 18:51 | 3 | Ajout du prêt + changement d'etat en une transaction, redirection vers `liste.php` ; annulation testee | Risque : etat change sans prêt ajoute si l'INSERT echoue | `beginTransaction()`, `commit()`, `rollBack()` |
 | 18:58 | 4 | Fiche lue en base avec `?id=` (`prepare`) ; id 999, abc et vide : message + code 404 | Page fixe, toujours VP-001 | `filter_input()` + `http_response_code(404)` |
 | 19:09 | 4 | Historique du plus recent au plus ancien, date de retour effective ou "en cours" ; nom `<script>` affiche en texte | Date de retour vide si prêt en cours | Test `!== null` avant affichage |
+| 19:19 | 4 | Bouton Emprunter si disponible, vers `formulaire.php?equipement=id` ; après un prêt, redirection vers `detail.php?id=` | Bouton visible même si non disponible | Condition sur `etat` |
 | | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |

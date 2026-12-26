@@ -76,7 +76,9 @@ if ($equipement === false) {
                         <h1 class="card-title h4 mb-0"><?= e($equipement['reference']) ?> · <?= e($equipement['designation']) ?></h1>
                         <span class="badge rounded-pill <?= $classEtat ?>"><?= e($equipement['etat']) ?></span>
                     </div>
-                    <a class="btn btn-primary" href="formulaire.php">Emprunter</a>
+                    <?php if ($equipement['etat'] === 'Disponible'): ?>
+                        <a class="btn btn-primary" href="formulaire.php?equipement=<?= (int) $equipement['id'] ?>">Emprunter</a>
+                    <?php endif; ?>
                 </div>
             </div>
 
