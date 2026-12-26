@@ -43,7 +43,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 19:24 | 5 | 34 lignes identiques comptees (28 en-tête + navigation, 6 pied) ; `inc/header.php` et `inc/footer.php` branches sur `liste.php` | Titre et lien actif differents selon la page | Variables `$titre` et `$pageActive` |
 |  | 5 | `formulaire.php` et `detail.php` branches sur les fichiers communs ; HTML compare avant/après, redirection et 404 toujours bons | `header()` et code 404 à envoyer avant tout HTML | `require` de l'en-tête place après le traitement PHP |
 | 19:30 | 5 | Accueil ajoute dans `index.php` ; les 4 pages utilisent `header.php` et `footer.php` | `index.php` vide : page blanche depuis le menu | Titre + 2 boutons vers la liste et le formulaire |
-| | 6 | | | |
+| 19:38 | 6 | Recherche `liste.php?q=` avec concatenation ; injection `' OR '1'='1` reussie : 4 articles affiches | Message de liste vide jamais affiche (`<= 0` sur un tableau) | Test `=== []` |
+| 19:50 | 6 | Injection corrigee : `' OR '1'='1` ne trouve plus rien, recherche normale toujours bonne | Une apostrophe seule provoquait une erreur SQL | `prepare()` + `execute()`, `%` ajoutes dans la valeur |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -92,11 +93,14 @@ Fragile : `header.php` compte sur `$titre` et `$pageActive`, donc un oubli, une 
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
+- **Requête avec concaténation** (copiez la ligne de code) : `$sql = "SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference";`
+- **Recherche normale** (valeur saisie et résultat) : `Raspberry` : 1 article, Raspberry Pi 4
 - **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
-- **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+  - Requête : `SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%' ORDER BY reference`
+  - Affichage : les 4 articles, alors qu'aucun ne porte ce nom
+  - Explication : l'apostrophe saisie ferme le texte, la suite devient du SQL. `LIKE '%'` accepte toutes les lignes.
+- **Correction appliquée** (copiez la ligne de code) : `$req = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference');` puis `$req->execute(['%' . $q . '%']);`
+- **Résultat après correction** : 0 article pour `' OR '1'='1`, la saisie est lue comme un simple texte
 
 ### Expérience B : faille XSS
 

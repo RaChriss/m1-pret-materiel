@@ -4,9 +4,9 @@ require __DIR__ . '/inc/db.php';
 $pdo = connecter();
 $q = trim((string) filter_input(INPUT_GET, 'q'));
 
-// VULNERABLE, pour l'experience A : valeur collee dans le SQL
-$sql = "SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference";
-$equipements = $pdo->query($sql)->fetchAll();
+$req = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference');
+$req->execute(['%' . $q . '%']);
+$equipements = $req->fetchAll();
 
 $titre = 'Équipements';
 $pageActive = 'liste';
