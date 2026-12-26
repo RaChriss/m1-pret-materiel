@@ -2,45 +2,28 @@
 require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
-$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+$q = trim((string) filter_input(INPUT_GET, 'q'));
 
+// VULNERABLE, pour l'experience A : valeur collee dans le SQL
+$sql = "SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference";
+$equipements = $pdo->query($sql)->fetchAll();
+
+$titre = 'Équipements';
+$pageActive = 'liste';
+require __DIR__ . '/inc/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Équipements | Prêt de matériel</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
-    <script src="js/theme.js"></script>
-</head>
-
-<body>
-    <nav class="navbar navbar-expand-md bg-body-tertiary border-bottom">
-        <div class="container">
-            <a class="navbar-brand" href="index.php">Prêt de matériel</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
-                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Afficher ou masquer le menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="menuPrincipal">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active fw-semibold" aria-current="page" href="liste.php">Équipements</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="formulaire.php">Nouveau prêt</a>
-                    </li>
-                </ul>
-                <button class="btn btn-sm btn-secondary ms-md-3" type="button" id="boutonTheme">Changer de theme</button>
-            </div>
-        </div>
-    </nav>
 
     <main class="container my-4">
         <h1 class="mb-4">Équipements</h1>
+        <form class="row g-2 mb-3" action="liste.php" method="get">
+            <div class="col-auto">
+                <label class="visually-hidden" for="q">Rechercher un article</label>
+                <input class="form-control" type="search" id="q" name="q" placeholder="Rechercher un article" value="<?= e($q) ?>">
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-primary" type="submit">Rechercher</button>
+            </div>
+        </form>
         <div class="table-responsive">
             <table class="table table-striped table-hover align-middle">
                 <thead>
@@ -52,9 +35,9 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
                     </tr>
                 </thead>
                 <tbody>
-                    <?php if ($equipements <= 0) { ?>
+                    <?php if ($equipements === []) { ?>
                         <tr>
-                            <p>Aucun équipement</p>
+                            <td colspan="4">Aucun équipement</td>
                         </tr>
                     <?php } else { ?>
                     <?php foreach ($equipements as $eq): 
@@ -77,10 +60,4 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
         </div>
     </main>
 
-    <footer class="container border-top mt-5 py-3 text-center text-body-secondary small">
-        <p class="mb-0">© 2026 ITUniversity</p>
-    </footer>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-
-</html>
+<?php require __DIR__ . '/inc/footer.php'; ?>

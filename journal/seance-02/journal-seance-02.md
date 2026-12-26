@@ -40,7 +40,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 18:58 | 4 | Fiche lue en base avec `?id=` (`prepare`) ; id 999, abc et vide : message + code 404 | Page fixe, toujours VP-001 | `filter_input()` + `http_response_code(404)` |
 | 19:09 | 4 | Historique du plus recent au plus ancien, date de retour effective ou "en cours" ; nom `<script>` affiche en texte | Date de retour vide si prêt en cours | Test `!== null` avant affichage |
 | 19:19 | 4 | Bouton Emprunter si disponible, vers `formulaire.php?equipement=id` ; après un prêt, redirection vers `detail.php?id=` | Bouton visible même si non disponible | Condition sur `etat` |
-| | 5 | | | |
+| 19:24 | 5 | 34 lignes identiques comptees (28 en-tête + navigation, 6 pied) ; `inc/header.php` et `inc/footer.php` branches sur `liste.php` | Titre et lien actif differents selon la page | Variables `$titre` et `$pageActive` |
+|  | 5 | `formulaire.php` et `detail.php` branches sur les fichiers communs ; HTML compare avant/après, redirection et 404 toujours bons | `header()` et code 404 à envoyer avant tout HTML | `require` de l'en-tête place après le traitement PHP |
+| 19:30 | 5 | Accueil ajoute dans `index.php` ; les 4 pages utilisent `header.php` et `footer.php` | `index.php` vide : page blanche depuis le menu | Titre + 2 boutons vers la liste et le formulaire |
 | | 6 | | | |
 | | 7 | | | |
 
@@ -63,7 +65,9 @@ $eq['id'] est en char or , on a le id est de type integer dans la base sqltie do
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : 34 lignes identiques (28 en-tête et navigation, 6 pied de page).
+`include` : simple avertissement si le fichier manque, la page continue. `require` : erreur fatale, le script s'arrête.
+Fragile : `header.php` compte sur `$titre` et `$pageActive`, donc un oubli, une faute de frappe ou un nom repris ailleurs casse l'affichage.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
