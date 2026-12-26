@@ -64,6 +64,13 @@ require __DIR__ . '/inc/header.php';
                                 · rendu le <?= e(dateFr($pret['date_retour_effective'])) ?>
                             <?php else: ?>
                                 · en cours
+                                <form class="d-inline ms-2" action="retour.php" method="post">
+                                    <input type="hidden" name="pret" value="<?= (int) $pret['id'] ?>">
+                                    <label class="visually-hidden" for="date_retour_<?= (int) $pret['id'] ?>">Date de retour effective</label>
+                                    <input class="form-control form-control-sm d-inline-block w-auto" type="date" id="date_retour_<?= (int) $pret['id'] ?>" name="date_retour"
+                                        value="<?= date('Y-m-d') ?>" min="<?= e($pret['date_sortie']) ?>" max="<?= date('Y-m-d') ?>" required>
+                                    <button class="btn btn-sm btn-outline-success" type="submit">Enregistrer le retour</button>
+                                </form>
                             <?php endif; ?>
                         </li>
                     <?php endforeach; ?>

@@ -3,12 +3,6 @@ require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
 
-function dateValide(string $texte): bool
-{
-    $date = DateTime::createFromFormat('!Y-m-d', $texte);
-    return $date !== false && $date->format('Y-m-d') === $texte;
-}
-
 // Renvoie la liste des erreurs (tableau vide si tout est valide)
 function validerPret(PDO $pdo, array $saisie): array
 {

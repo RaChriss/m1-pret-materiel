@@ -15,3 +15,9 @@ function e(?string $texte): string
 {
     return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
 }
+
+function dateValide(string $texte): bool
+{
+    $date = DateTime::createFromFormat('!Y-m-d', $texte);
+    return $date !== false && $date->format('Y-m-d') === $texte;
+}
