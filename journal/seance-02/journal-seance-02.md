@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 18:35 | 3 | GET affiche, POST reçoit ; 6 champs conserves après envoi et echappes avec `e()`, test `<script>` passe | Bouton sans effet : `type="button"` | Remplace par `type="submit"` |
 | 18:40 | 3 | Validation serveur : nom, e-mail, dates, equipement disponible (`prepare`) ; alerte avec toutes les erreurs, 5 cas d'erreur testes | `isset()` acceptait les champs vides | `validateForm()` remplacee par `validerPret()` |
 | 18:51 | 3 | Ajout du prêt + changement d'etat en une transaction, redirection vers `liste.php` ; annulation testee | Risque : etat change sans prêt ajoute si l'INSERT echoue | `beginTransaction()`, `commit()`, `rollBack()` |
-| | 4 | | | |
+| 18:58 | 4 | Fiche lue en base avec `?id=` (`prepare`) ; id 999, abc et vide : message + code 404 | Page fixe, toujours VP-001 | `filter_input()` + `http_response_code(404)` |
 | | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |
@@ -57,7 +57,7 @@ $eq['id'] est en char or , on a le id est de type integer dans la base sqltie do
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : F5 recharge seulement la page d'arrivee (GET), aucun prêt en plus. Non : sans redirection, F5 renvoie le POST, donc risque de doublon ici bloque car l'equipement n'est plus disponible.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 

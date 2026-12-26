@@ -1,10 +1,32 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT); // false ou null si invalide
+
+$req = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
+$req->execute([(int) $id]);
+$equipement = $req->fetch(); // false si aucune ligne
+
+if ($equipement === false) {
+    http_response_code(404); 
+    $titre = 'Page introuvable';
+} else {
+    $titre = $equipement['reference'] . ' ' . $equipement['designation'];
+    $classEtat = match ($equipement['etat']) {
+        'Disponible' => 'text-bg-success',
+        'Prêté'      => 'text-bg-warning',
+        default      => 'text-bg-danger',
+    };
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>VP-001 Vidéoprojecteur | Prêt de matériel</title>
+    <title><?= e($titre) ?> | Prêt de matériel</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
     <script src="js/theme.js"></script>
@@ -35,22 +57,19 @@
     <main class="container my-4">
         <p><a href="liste.php">Retour à la liste</a></p>
 
-        <div class="card mb-4">
-            <div class="card-body">
-                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                    <h1 class="card-title h4 mb-0">VP-001 · Vidéoprojecteur</h1>
-                    <span class="badge rounded-pill text-bg-success">Disponible</span>
+        <?php if ($equipement === false): ?>
+            <div class="alert alert-danger" role="alert">Aucun article ne correspond à cet identifiant.</div>
+        <?php else: ?>
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                        <h1 class="card-title h4 mb-0"><?= e($equipement['reference']) ?> · <?= e($equipement['designation']) ?></h1>
+                        <span class="badge rounded-pill <?= $classEtat ?>"><?= e($equipement['etat']) ?></span>
+                    </div>
+                    <a class="btn btn-primary" href="formulaire.php">Emprunter</a>
                 </div>
-                <p class="card-text text-body-secondary">Salle B12 · acheté en 2023</p>
-                <a class="btn btn-primary" href="formulaire.php">Emprunter</a>
             </div>
-        </div>
-
-        <h2 class="h5">Historique des prêts</h2>
-        <ul>
-            <li>Rakoto · 12/11 → 14/11</li>
-            <li>Rasoa · 03/11 → 05/11</li>
-        </ul>
+        <?php endif; ?>
     </main>
 
     <footer class="container border-top mt-5 py-3 text-center text-body-secondary small">
