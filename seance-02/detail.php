@@ -1,6 +1,11 @@
 <?php
 require __DIR__ . '/inc/db.php';
 
+function dateFr(string $date): string
+{
+    return date('d/m/Y', strtotime($date));
+}
+
 $pdo = connecter();
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT); // false ou null si invalide
 
@@ -9,7 +14,7 @@ $req->execute([(int) $id]);
 $equipement = $req->fetch(); // false si aucune ligne
 
 if ($equipement === false) {
-    http_response_code(404); 
+    http_response_code(404);
     $titre = 'Page introuvable';
 } else {
     $titre = $equipement['reference'] . ' ' . $equipement['designation'];
@@ -18,6 +23,11 @@ if ($equipement === false) {
         'Prêté'      => 'text-bg-warning',
         default      => 'text-bg-danger',
     };
+
+    // Le plus recent en premier
+    $req = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie DESC, id DESC');
+    $req->execute([$equipement['id']]);
+    $prets = $req->fetchAll();
 }
 ?>
 <!DOCTYPE html>
@@ -69,6 +79,24 @@ if ($equipement === false) {
                     <a class="btn btn-primary" href="formulaire.php">Emprunter</a>
                 </div>
             </div>
+
+            <h2 class="h5">Historique des prêts</h2>
+            <?php if ($prets === []): ?>
+                <p>Aucun prêt pour le moment.</p>
+            <?php else: ?>
+                <ul>
+                    <?php foreach ($prets as $pret): ?>
+                        <li>
+                            <?= e($pret['emprunteur']) ?> · <?= e(dateFr($pret['date_sortie'])) ?> → <?= e(dateFr($pret['date_retour_prevue'])) ?>
+                            <?php if ($pret['date_retour_effective'] !== null): ?>
+                                · rendu le <?= e(dateFr($pret['date_retour_effective'])) ?>
+                            <?php else: ?>
+                                · en cours
+                            <?php endif; ?>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
         <?php endif; ?>
     </main>
 
