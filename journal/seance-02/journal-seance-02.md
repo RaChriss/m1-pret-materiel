@@ -45,6 +45,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 19:30 | 5 | Accueil ajoute dans `index.php` ; les 4 pages utilisent `header.php` et `footer.php` | `index.php` vide : page blanche depuis le menu | Titre + 2 boutons vers la liste et le formulaire |
 | 19:38 | 6 | Recherche `liste.php?q=` avec concatenation ; injection `' OR '1'='1` reussie : 4 articles affiches | Message de liste vide jamais affiche (`<= 0` sur un tableau) | Test `=== []` |
 | 19:50 | 6 | Injection corrigee : `' OR '1'='1` ne trouve plus rien, recherche normale toujours bonne | Une apostrophe seule provoquait une erreur SQL | `prepare()` + `execute()`, `%` ajoutes dans la valeur |
+| 19:55 | 6 | `e()` retire du nom dans `detail.php`, prêt au nom de `<script>alert('XSS')</script>` : balise presente telle quelle dans le HTML | | |
+| 19:58 | 6 | `e()` remis : le nom `<script>` sort en texte, plus de balise active | Fenêtre `XSS` ouverte sur la fiche sans `e()` | `<?= e($pret['emprunteur']) ?>` |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -72,7 +74,8 @@ Fragile : `header.php` compte sur `$titre` et `$pageActive`, donc un oubli, une 
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : non, la requête preparee suffit seulement contre l'injection SQL (valeur envoyee à la base). L'echappement HTML reste necessaire dès qu'une valeur s'affiche dans une page.
+Pas interchangeables : le nom `<script>` est bien enregistre par une requête preparee, seul `e()` l'empêche de s'executer.
 
 ---
 
@@ -104,11 +107,11 @@ Fragile : `header.php` compte sur `$titre` et `$pageActive`, donc un oubli, une 
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : `<?= $pret['emprunteur'] ?>`
+- **Valeur enregistrée** : `<script>alert('XSS')</script>`
+- **Comportement observé dans la page** : une fenêtre `XSS` s'ouvre sur la fiche
+- **Explication** : le nom sort tel quel dans le HTML, le navigateur le lit comme du code et l'execute. Le script est en base, donc il touche chaque visiteur de la fiche.
+- **Correction appliquée et résultat** : `<?= e($pret['emprunteur']) ?>` ; `<` devient `&lt;`, le nom s'affiche comme du texte
 
 ---
 
