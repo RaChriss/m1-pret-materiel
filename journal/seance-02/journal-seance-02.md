@@ -23,7 +23,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Connexion et requêtes avec PDO | ☐ | ☐ | X | ☐ |
 | Requêtes préparées | ☐ | ☐ | X | ☐ |
 | Traitement d'un formulaire POST | ☐ | ☐ | ☐ | X |
-| Échappement et failles XSS | X | ☐ | ☐ | ☐ |
+| Échappement et failles XSS |☐ | X | ☐ | ☐ |
 
 ---
 
@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 15:15| 1 | creation des fichier et ajout des attribut manquantes, execution de init.php : Base créée : 4 équipements| | |
-| | 2 | | | |
+| 15:35| 2 | tableau dynamique avec les donnee recuprerer depuis sqlite, ajout des attribut manquant dans  la requete et aussi dans le tableau pour afficher les valeurs, ajout de conditions pour les messages et couleurs de pastille| | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -44,10 +44,13 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
 > Réponse : la premiere fois , elle cree le fichier pret.sqlite puis le script cree les deux tables et insere les donnees. la seconde fois : le fichier existe deja et le drop table est execute pour supprimer les tables pour ensuite recreer et remplir a nouveau.
+Si il y a une erreur sql PDO::ERRMODE_EXCEPTION leve une exception , le script s'arrete et elle indique la cause.
+le fichier .sqlite n'est pas verionne car il est generer a chaque modification du script ou l'execution de init.php.
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse :  aucune difference entre `<?= ... ?>` et `<?php echo ... ?>` ,  `<?= ... ?>` est juste un racourcci.
+$eq['id'] est en char or , on a le id est de type integer dans la base sqltie donc on doit le caster avant de l'envoyer
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
