@@ -5,7 +5,6 @@ $pdo = connecter();
 $equipements = $pdo->query(
     "SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY reference"
 )->fetchAll();
-$idChoisi = $_GET['equipement'] ?? null;
 
 function validateForm()
 {
@@ -34,6 +33,23 @@ function preterEquipement(
 ) {
 
 };
+
+// Valeurs du formulaire : vides au premier affichage (GET)
+$saisie = [
+    'nom_emprunteur' => '',
+    'email'          => '',
+    'equipement'     => (string) filter_input(INPUT_GET, 'equipement'),
+    'date_sortie'    => '',
+    'date_retour'    => '',
+    'remarques'      => '',
+];
+
+// Envoi du formulaire (POST) : on récupère ce qui a été saisi
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    foreach (array_keys($saisie) as $champ) {
+        $saisie[$champ] = trim((string) filter_input(INPUT_POST, $champ));
+    }
+}
 
 ?>
 
@@ -73,37 +89,37 @@ function preterEquipement(
 
     <main class="container my-4">
         <h1 class="mb-4">Nouveau prêt</h1>
-        <form action="#" method="post">
+        <form action="formulaire.php" method="post">
             <div class="mb-3">
                 <label class="form-label" for="emprunteur">Nom de l'emprunteur</label>
-                <input class="form-control" type="text" id="emprunteur" name="nom_emprunteur" required>
+                <input class="form-control" type="text" id="emprunteur" name="nom_emprunteur" value="<?= e($saisie['nom_emprunteur']) ?>" required>
             </div>
             <div class="mb-3">
                 <label class="form-label" for="email">E-mail</label>
-                <input class="form-control" type="email" id="email" name="email" required>
+                <input class="form-control" type="email" id="email" name="email" value="<?= e($saisie['email']) ?>" required>
             </div>
             <div class="mb-3">
                 <label class="form-label" for="equipement">Équipement</label>
                 <select class="form-select" id="equipement" name="equipement" required>
                     <option value="">Choisir un equipement</option>
                     <?php foreach ($equipements as $eq): ?>
-                        <option value="<?= (int) $eq['id'] ?>" <?= $eq['id'] == $idChoisi ? 'selected' : '' ?>><?= e($eq['designation']) ?></option>
+                        <option value="<?= (int) $eq['id'] ?>" <?= (string) $eq['id'] === $saisie['equipement'] ? 'selected' : '' ?>><?= e($eq['designation']) ?></option>
                     <?php endforeach; ?>
                 </select>
             </div>
             <div class="row">
                 <div class="col-md-6 mb-3">
                     <label class="form-label" for="date_sortie">Date de sortie</label>
-                    <input class="form-control" type="date" id="date_sortie" name="date_sortie" required>
+                    <input class="form-control" type="date" id="date_sortie" name="date_sortie" value="<?= e($saisie['date_sortie']) ?>" required>
                 </div>
                 <div class="col-md-6 mb-3">
                     <label class="form-label" for="date_retour">Retour prévu</label>
-                    <input class="form-control" type="date" id="date_retour" name="date_retour" required>
+                    <input class="form-control" type="date" id="date_retour" name="date_retour" value="<?= e($saisie['date_retour']) ?>" required>
                 </div>
             </div>
             <div class="mb-3">
                 <label class="form-label" for="remarques">Remarques</label>
-                <textarea class="form-control" id="remarques" name="remarques" rows="3"></textarea>
+                <textarea class="form-control" id="remarques" name="remarques" rows="3"><?= e($saisie['remarques']) ?></textarea>
             </div>
             <button class="btn btn-primary" type="submit">Enregistrer le prêt</button>
         </form>

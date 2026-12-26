@@ -33,7 +33,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 15:15| 1 | creation des fichier et ajout des attribut manquantes, execution de init.php : Base créée : 4 équipements| | |
 | 15:35| 2 | tableau dynamique avec les donnee recuprerer depuis sqlite, ajout des attribut manquant dans  la requete et aussi dans le tableau pour afficher les valeurs, ajout de conditions pour les messages et couleurs de pastille| | |
-| | 3 | | | |
+| 18:30 | 3 | Liste déroulante lue en base (2 équipements disponibles sur 4), présélection `?equipement=` testée | Équipements prêtés et en panne affichés | `WHERE etat = 'Disponible'` ajouté |
+| 18:35 | 3 | GET affiche, POST reçoit ; 6 champs conservés après envoi et échappés avec `e()`, test `<script>` passé | Bouton sans effet : `type="button"` | Remplacé par `type="submit"` |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
