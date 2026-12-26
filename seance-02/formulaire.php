@@ -1,3 +1,42 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query(
+    "SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY reference"
+)->fetchAll();
+$idChoisi = $_GET['equipement'] ?? null;
+
+function validateForm()
+{
+    if (isset(
+        $_POST['nom_emprunteur'],
+        $_POST['email'],
+        $_POST['equipement'],
+        $_POST['date_sortie'],
+        $_POST['date_retour'],
+        $_POST['remarques']
+    )) {
+
+        return true;
+    }
+
+    return false;
+};
+
+function preterEquipement(
+    $idEquipement,
+    $emprunteur,
+    $email,
+    $dateSortie,
+    $dateRetourPrevue,
+    $remarques
+) {
+
+};
+
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -45,11 +84,11 @@
             </div>
             <div class="mb-3">
                 <label class="form-label" for="equipement">Équipement</label>
-                <select class="form-select" id="equipement" name="equipement">
-                    <option value="VP-001">Vidéoprojecteur</option>
-                    <option value="VP-002">Moniteur</option>
-                    <option value="VP-003">Ecouteur</option>
-                    <option value="VP-004">Cable HDMI</option>
+                <select class="form-select" id="equipement" name="equipement" required>
+                    <option value="">Choisir un equipement</option>
+                    <?php foreach ($equipements as $eq): ?>
+                        <option value="<?= (int) $eq['id'] ?>" <?= $eq['id'] == $idChoisi ? 'selected' : '' ?>><?= e($eq['designation']) ?></option>
+                    <?php endforeach; ?>
                 </select>
             </div>
             <div class="row">
@@ -66,7 +105,7 @@
                 <label class="form-label" for="remarques">Remarques</label>
                 <textarea class="form-control" id="remarques" name="remarques" rows="3"></textarea>
             </div>
-            <button class="btn btn-primary" type="button">Enregistrer le prêt</button>
+            <button class="btn btn-primary" type="submit">Enregistrer le prêt</button>
         </form>
     </main>
 
