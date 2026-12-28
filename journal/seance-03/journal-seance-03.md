@@ -40,7 +40,7 @@ pas de separation lisible entre logique metier , base de donnee et affichages
 | 14:42 | 3 | Liste, recherche et fiche migrees : SQL dans `actions.php`, HTML seul dans les gabarits ; id 999 = 404 | Couleurs d'etat ecrites dans 2 pages | `classe_etat()` appelee par les 2 gabarits |
 | 14:51 | 3 | Formulaire en GET, envoi en POST sur `/prets/nouveau`, validations conservees, redirection vers `/equipements/{id}` | GET et POST en erreur affichent le même formulaire | Fonction commune `afficher_formulaire()` |
 | 15:03 | 3 | Retour en `POST /prets/{id}/retour` : date saisie, transaction, prêt inconnu = 404 ; `inc/`, ancien `index.php` et `retour.php` supprimes | L'id du prêt etait dans un champ `hidden` | Id pris dans l'adresse par le routeur |
-| | 4 | | | |
+| 15:15 | 4 | 9 requêtes testees : 200, 302, 404 et 405 conformes | La reponse 405 n'indiquait pas la methode acceptee | En-tête `Allow` ajoute dans `router.php` |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -72,15 +72,15 @@ Chaque ancienne page contenait : le chargement de `db.php`, la connexion, l'appe
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | 200, page d'accueil | Oui |
+| `GET /equipements/` | 200, liste : `rtrim` enlève le `/` final | Oui |
+| `GET /equipements/3?q=x` | 200, fiche RP-003 : `?q=x` ne fait pas partie du chemin | Oui |
+| `GET /equipements/999` | 404 : la route existe, mais pas l'article (404 envoye par l'action) | Oui |
+| `GET /equipements/abc` | 404 : `\d+` refuse les lettres, aucune route (404 envoye par le routeur) | Oui |
+| `POST /equipements` | 405, `Allow: GET` | Oui |
+| `GET /prets/3/retour` | 405, `Allow: POST` : un lien ne doit pas modifier la base | Oui |
+| `POST /prets/3/retour` (prêt déjà rendu) | 302 vers `/equipements/2` : la date dejà enregistree ne change pas | Oui |
+| `GET /index.php` | 404 : aucune route, une seule adresse pour l'accueil | Oui |
 
 ---
 

@@ -1,13 +1,13 @@
 <?php
 function repartir(string $methode, string $chemin, array $routes): void
 {
-    $chemin_connu = false;
+    $methodes = [];
 
     foreach ($routes as [$methode_route, $motif, $action]) {
         if (preg_match($motif, $chemin, $trouve) !== 1) {
             continue;
         }
-        $chemin_connu = true;
+        $methodes[] = $methode_route;
 
         if ($methode_route !== $methode) {
             continue;
@@ -18,7 +18,8 @@ function repartir(string $methode, string $chemin, array $routes): void
         return;
     }
 
-    if ($chemin_connu) {
+    if ($methodes !== []) {
+        header('Allow: ' . implode(', ', $methodes));
         erreur(405, 'Méthode non autorisée pour cette adresse.');
     }
     erreur(404, 'Page introuvable.');
