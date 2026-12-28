@@ -38,6 +38,8 @@ pas de separation lisible entre logique metier , base de donnee et affichages
 | 13:50 | 2 | Table de 6 routes, `repartir()` complete, actions provisoires ; 6 adresses testees : 200, 404 et 405 corrects | `erreur()` appelee par le routeur mais absente du projet | Fonction ajoutee dans `helpers.php`, avec `exit` |
 | 14:30 | 3 | Socle : `vue()`, `url()`, `classe_etat()`, `rediriger()`, `layout.php` commun ; accueil et page d'erreur affiches | CSS et JS introuvables avec `public/` en racine | `css/` et `js/` places dans `public/` |
 | 14:42 | 3 | Liste, recherche et fiche migrees : SQL dans `actions.php`, HTML seul dans les gabarits ; id 999 = 404 | Couleurs d'etat ecrites dans 2 pages | `classe_etat()` appelee par les 2 gabarits |
+| 14:51 | 3 | Formulaire en GET, envoi en POST sur `/prets/nouveau`, validations conservees, redirection vers `/equipements/{id}` | GET et POST en erreur affichent le même formulaire | Fonction commune `afficher_formulaire()` |
+| 15:03 | 3 | Retour en `POST /prets/{id}/retour` : date saisie, transaction, prêt inconnu = 404 ; `inc/`, ancien `index.php` et `retour.php` supprimes | L'id du prêt etait dans un champ `hidden` | Id pris dans l'adresse par le routeur |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -57,7 +59,8 @@ Les valeurs capturees sont du texte. Les convertir dans le routeur le fait une s
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : un seul, `public/index.php`. Tous les autres sont hors de `public/`.
+Chaque ancienne page contenait : le chargement de `db.php`, la connexion, l'appel de l'en-tête et du pied de page, le titre et le lien actif. Les couleurs d'etat etaient aussi ecrites deux fois. Maintenant `index.php` charge tout, `layout.php` contient la mise en page et `classe_etat()` les couleurs.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -96,23 +99,73 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** : 
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 1, `chemin_courant()`
+- **Essai seul avant le prompt (durée, résultat)** : 
+- **Prompt envoyé** : « la difference entre trim et rtrim »
+- **Réponse retenue (résumé)** : `trim()` supprime les caractères indiqués au début et à la fin d'une chaîne, tandis que `rtrim()` les supprime uniquement à la fin.
+- **Réponse rejetée ou modifiée, avec la raison** : 
+- **Vérification effectuée (documentation, test, relecture du code)** : test PHP fait par l'IA : `trim('/equipements/', '/')` donne `equipements`, `rtrim('/equipements/', '/')` donne `/equipements`
+- **Apprentissage (une phrase, avec vos mots)** : 
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 2, routeur
+- **Essai seul avant le prompt (durée, résultat)** : 
+- **Prompt envoyé** : « le role de preg_match »
+- **Réponse retenue (résumé)** : `preg_match()` permet de rechercher une correspondance dans une chaîne de caractères à l'aide d'une expression régulière (regex).
+- **Réponse rejetée ou modifiée, avec la raison** : 
+- **Vérification effectuée (documentation, test, relecture du code)** : test PHP fait par l'IA avec le motif `/equipements/(\d+)` : `/equipements/3` donne 1 et capture `3`, `/equipements/abc` donne 0
+- **Apprentissage (une phrase, avec vos mots)** : 
+
+### Échange n° 3
+
+- **Partie / niveau** : partie 3, fonction `vue()`
+- **Essai seul avant le prompt (durée, résultat)** : 
+- **Prompt envoyé** : « Quel est le rôle de `extract()` dans ma fonction `vue()`, et pourquoi lui ajouter `EXTR_SKIP` ? »
+- **Réponse retenue (résumé)** : `extract()` transforme les cles du tableau en variables : `['q' => 'rasp']` donne `$q` dans le gabarit. `EXTR_SKIP` evite d'ecraser une variable qui existe, comme `$titre`.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : test PHP fait par l'IA : `$q` vaut `rasp`, `$titre` garde sa valeur
+- **Apprentissage (une phrase, avec vos mots)** : 
+
+### Échange n° 4
+
+- **Partie / niveau** : partie 3, fonction `vue()`
+- **Essai seul avant le prompt (durée, résultat)** : 
+- **Prompt envoyé** : « Comment `ob_start()` et `ob_get_clean()` permettent-ils de placer le HTML d'un gabarit dans `layout.php` ? »
+- **Réponse retenue (résumé)** : `ob_start()` retient l'affichage au lieu de l'envoyer. `ob_get_clean()` le renvoie en texte et vide le tampon. Le HTML arrive dans `$contenu`, que `layout.php` affiche.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : test PHP fait par l'IA : le texte est capture, rien ne s'affiche avant la fin
+- **Apprentissage (une phrase, avec vos mots)** : 
+
+### Échange n° 5
+
+- **Partie / niveau** : partie 3, `templates/layout.php`
+- **Essai seul avant le prompt (durée, résultat)** : 
+- **Prompt envoyé** : « Pourquoi afficher `$contenu` sans `e()` dans `layout.php`, alors que toutes les autres valeurs sont echappees ? Est-ce une faille XSS ? »
+- **Réponse retenue (résumé)** : Non : `$contenu` est du HTML dont les valeurs saisies sont echappees dans le gabarit. Avec `e()`, les balises s'afficheraient en texte.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : test fait par l'IA : `e('<h1>')` donne `&lt;h1&gt;` ; un nom avec `<script>` reste du texte dans le formulaire
+- **Apprentissage (une phrase, avec vos mots)** : 
+
+### Échange n° 6
+
+- **Partie / niveau** : partie 3, `rediriger()` et `erreur()`
+- **Essai seul avant le prompt (durée, résultat)** : 
+- **Prompt envoyé** : « Quel est le rôle du type de retour `never`, et pourquoi l'utiliser ici au lieu de `void` ? »
+- **Réponse retenue (résumé)** : `never` annonce que la fonction ne rend jamais la main, ici à cause de `exit`. `void` ne garantit rien : si `exit` est oublie, le code continue sans erreur. Avec `never`, PHP le signale.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : test PHP fait par l'IA : une fonction `never` qui se termine normalement provoque une `TypeError`
+- **Apprentissage (une phrase, avec vos mots)** : 
+
+### Échange n° 7
+
+- **Partie / niveau** : partie 3, routes du formulaire
+- **Essai seul avant le prompt (durée, résultat)** : 
+- **Prompt envoyé** : « Comment une seule adresse, `/prets/nouveau`, peut-elle afficher le formulaire et enregistrer le prêt sans `if` sur la methode ? »
+- **Réponse retenue (résumé)** : Deux routes ont le même chemin mais une methode differente : GET appelle `action_formulaire()`, POST appelle `action_enregistrer()`. Les deux passent par `afficher_formulaire()`.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : routes testees par l'IA sur une copie : GET = 200, POST valide = 302, POST en erreur = formulaire avec les messages
+- **Apprentissage (une phrase, avec vos mots)** : 
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 

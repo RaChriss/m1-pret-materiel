@@ -36,15 +36,71 @@ function action_detail(int $id): void
 
 function action_formulaire(): void
 {
-    echo 'action_formulaire';
+    afficher_formulaire([
+        'nom_emprunteur' => '',
+        'email'          => '',
+        'equipement'     => (string) filter_input(INPUT_GET, 'equipement'),
+        'date_sortie'    => '',
+        'date_retour'    => '',
+        'remarques'      => '',
+    ]);
 }
 
 function action_enregistrer(): void
 {
-    echo 'action_enregistrer';
+    $saisie = [];
+    foreach (['nom_emprunteur', 'email', 'equipement', 'date_sortie', 'date_retour', 'remarques'] as $champ) {
+        $saisie[$champ] = trim((string) filter_input(INPUT_POST, $champ));
+    }
+
+    $erreurs = validerPret(connecter(), $saisie);
+
+    if ($erreurs === []) {
+        if (preterEquipement(connecter(), $saisie)) {
+            rediriger('/equipements/' . (int) $saisie['equipement']);
+        }
+        $erreurs[] = "Ce choix n'est plus disponible, prenez-en un autre.";
+    }
+
+    afficher_formulaire($saisie, $erreurs);
 }
 
 function action_retour(int $id): void
 {
-    echo 'action_retour ' . $id;
+    $req = connecter()->prepare('SELECT * FROM prets WHERE id = ?');
+    $req->execute([$id]);
+    $pret = $req->fetch();
+
+    if ($pret === false) {
+        erreur(404, 'Aucun prêt ne correspond à cet identifiant.');
+    }
+
+    $fiche = '/equipements/' . $pret['equipement_id'];
+    if ($pret['date_retour_effective'] !== null) {
+        rediriger($fiche);
+    }
+
+    $dateRetour = trim((string) filter_input(INPUT_POST, 'date_retour'));
+    if (!dateValide($dateRetour)) {
+        erreur(422, 'La date de retour est obligatoire et doit être valide.');
+    }
+    if ($dateRetour < $pret['date_sortie']) {
+        erreur(422, 'Le retour ne peut pas avoir lieu avant la sortie.');
+    }
+    if ($dateRetour > date('Y-m-d')) {
+        erreur(422, 'La date de retour ne peut pas être dans le futur.');
+    }
+
+    rendrePret(connecter(), $pret, $dateRetour);
+    rediriger($fiche);
+}
+
+// Utilisee par le GET et par le POST en erreur
+function afficher_formulaire(array $saisie, array $erreurs = []): void
+{
+    $equipements = connecter()->query(
+        "SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY reference"
+    )->fetchAll();
+
+    vue('formulaire', ['saisie' => $saisie, 'erreurs' => $erreurs, 'equipements' => $equipements], 'Nouveau prêt');
 }
