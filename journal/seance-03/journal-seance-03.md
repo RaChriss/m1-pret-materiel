@@ -37,6 +37,7 @@ pas de separation lisible entre logique metier , base de donnee et affichages
 | 13:25 | 1 | `config.php` (3 constantes), connexion dans `src/db.php` ouverte une seule fois, `init.php` relance : 4 articles | `init.php` cherchait encore `inc/db.php` | `require` de `src/config.php` puis `src/db.php` ; `static $pdo` |
 | 13:50 | 2 | Table de 6 routes, `repartir()` complete, actions provisoires ; 6 adresses testees : 200, 404 et 405 corrects | `erreur()` appelee par le routeur mais absente du projet | Fonction ajoutee dans `helpers.php`, avec `exit` |
 | 14:30 | 3 | Socle : `vue()`, `url()`, `classe_etat()`, `rediriger()`, `layout.php` commun ; accueil et page d'erreur affiches | CSS et JS introuvables avec `public/` en racine | `css/` et `js/` places dans `public/` |
+| 14:42 | 3 | Liste, recherche et fiche migrees : SQL dans `actions.php`, HTML seul dans les gabarits ; id 999 = 404 | Couleurs d'etat ecrites dans 2 pages | `classe_etat()` appelee par les 2 gabarits |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
