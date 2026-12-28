@@ -35,7 +35,7 @@ pas de separation lisible entre logique metier , base de donnee et affichages
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 13:25 | 1 | `config.php` (3 constantes), connexion dans `src/db.php` ouverte une seule fois, `init.php` relance : 4 articles | `init.php` cherchait encore `inc/db.php` | `require` de `src/config.php` puis `src/db.php` ; `static $pdo` |
-| | 2 | | | |
+| 13:50 | 2 | Table de 6 routes, `repartir()` complete, actions provisoires ; 6 adresses testees : 200, 404 et 405 corrects | `erreur()` appelee par le routeur mais absente du projet | Fonction ajoutee dans `helpers.php`, avec `exit` |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -50,7 +50,9 @@ public/ est passe en racine du serveur car il contient le fichier index.php qui 
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : `...` deplie le tableau : chaque valeur devient un argument, `$action(...[3])` revient à `$action(3)`.
+404 : l'adresse n'existe pas. 405 : l'adresse existe, mais pas avec cette methode. Le client sait ainsi s'il doit corriger l'adresse ou la methode.
+Les valeurs capturees sont du texte. Les convertir dans le routeur le fait une seule fois pour toutes les actions, qui reçoivent toujours un entier.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 

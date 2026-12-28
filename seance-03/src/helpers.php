@@ -17,3 +17,11 @@ function dateValide(string $texte): bool
     $date = DateTime::createFromFormat('!Y-m-d', $texte);
     return $date !== false && $date->format('Y-m-d') === $texte;
 }
+
+
+function erreur(int $code, string $message): never
+{
+    http_response_code($code);
+    echo e($message);
+    exit;
+}
