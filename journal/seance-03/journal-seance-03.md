@@ -41,8 +41,8 @@ pas de separation lisible entre logique metier , base de donnee et affichages
 | 14:51 | 3 | Formulaire en GET, envoi en POST sur `/prets/nouveau`, validations conservees, redirection vers `/equipements/{id}` | GET et POST en erreur affichent le même formulaire | Fonction commune `afficher_formulaire()` |
 | 15:03 | 3 | Retour en `POST /prets/{id}/retour` : date saisie, transaction, prêt inconnu = 404 ; `inc/`, ancien `index.php` et `retour.php` supprimes | L'id du prêt etait dans un champ `hidden` | Id pris dans l'adresse par le routeur |
 | 15:15 | 4 | 9 requêtes testees : 200, 302, 404 et 405 conformes | La reponse 405 n'indiquait pas la methode acceptee | En-tête `Allow` ajoute dans `router.php` |
-| | 5 | | | |
-| | 6 | | | |
+| 15:39 | 5 | Base placee dans `public/` sur une copie (test fait avec l'IA) : telechargee en entier ; remise dans `data/` : 404 | Le code 200 seul ne dit pas ce qui est envoye | Taille et debut du fichier regardes : `SQLite format 3` |
+| 15:47 | 6 | Defi C, brouillon de l'IA : chaque requête notee dans `data/acces.log` (date, methode, chemin, code) | Une ligne en fin d'`index.php` est ignoree après `exit` ; heure decalee de 3 h | `register_shutdown_function()` ; `date_default_timezone_set()` |
 
 ### Questions posées par le TP
 
@@ -64,7 +64,7 @@ Chaque ancienne page contenait : le chargement de `db.php`, la connexion, l'appe
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : `public/` contient seulement ce que le navigateur doit recevoir : `index.php`, CSS, JS, images. Configuration, mots de passe et bases de donnees restent en dehors, lus par PHP avec un chemin de fichier. Ils ne vont pas non plus dans git.
 
 ---
 
@@ -86,10 +86,10 @@ Chaque ancienne page contenait : le chargement de `db.php`, la connexion, l'appe
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : `http://localhost:8000/pret.sqlite`, code 200, fichier complet (20 480 octets)
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : 404 pour les trois, envoye par le routeur
+- **Explication du risque** : le serveur envoie tout fichier de `public/` sans passer par `index.php`. Le fichier obtenu s'ouvre et donne les noms et e-mails des emprunteurs.
+- **Règle d'architecture retenue** : dans `public/`, seulement ce que tout le monde peut lire. Le reste en dehors.
 
 ---
 
@@ -183,10 +183,13 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : C, journal d'accès
+- **Démarche suivie** : brouillon demande à l'IA, puis relu
+  1. `register_shutdown_function()` dans `index.php` : la ligne s'ecrit même après le `exit` de `rediriger()` ou `erreur()`
+  2. Date, methode, chemin et `http_response_code()` ajoutes à `data/acces.log` avec `FILE_APPEND | LOCK_EX`
+  3. Fuseau `Indian/Antananarivo` dans `config.php`, `data/*.log` dans `.gitignore`
+- **Résultat** (captures dans `journal/seance-03/captures/`) : une ligne par requête, codes 200, 302, 404, 405 et 422 notes. Fichier inaccessible depuis le navigateur (404)
+- **Limites constatées** : CSS et JS non notes, car servis sans passer par `index.php` ; le fichier grossit sans fin ; une erreur PHP non geree est notee 200 avec le serveur de test
 
 ---
 
