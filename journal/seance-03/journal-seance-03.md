@@ -5,12 +5,12 @@
 | **Numéro ETU** |ETU003659  |
 | **Nom et prénom** | RANDRIAMANANTSOA Christian |
 | **Date** | 28/12/26 |
-| **Durée réelle** | |
+| **Durée réelle** |2h30min |
 | **Dépôt public** | https://github.com/RaChriss/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | |
+| **Dernier commit** |fin seance-03 |
 | **Système et version de PHP** |Windows , php 8.5.14  |
-13:20
+
 ---
 
 ## 1. Avant de commencer (3 min)
@@ -177,7 +177,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Aucun message : reponse 405 sans en-tête `Allow` (`src/router.php`) | Le routeur retenait seulement que le chemin existe, pas les methodes acceptees | Liste `$methodes`, puis `header('Allow: ...')` | Lire les en-têtes avec `curl.exe -i`, pas seulement la page |
 
 ---
 
@@ -197,60 +197,60 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> Toutes les requêtes passent par `public/index.php`, qui charge les fichiers et lance le routeur. En seance 2, chaque page repetait la connexion, l'en-tête et le chargement de `db.php`.
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> Le serveur envoie tout fichier du dossier expose. Avec seulement `public/`, la base, la configuration et le code de `src/` restent inaccessibles.
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> Le chemin et les paramètres, par exemple `/equipements/3?q=x`. `parse_url(..., PHP_URL_PATH)` garde `/equipements/3`, puis `rtrim` enlève le `/` final.
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> 404 : l'adresse ou l'article n'existe pas. 405 : l'adresse existe, mais pas avec cette methode. L'en-tête `Allow` donne la bonne.
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> `ob_start()` retient l'affichage du gabarit, `ob_get_clean()` le recupère en texte dans `$contenu`. `layout.php` l'affiche ensuite au milieu de la page.
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> 1. Le SQL est dans les actions : une même table est lue à plusieurs endroits, et l'action est difficile à tester sans base. 2. Toutes les fonctions sont globales : deux fonctions du même nom provoquent une erreur, et les dependances sont cachees.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : 
+- **Une notion encore floue** : 
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : 
+- **Part du travail assistée par l'IA** (estimation en %) : environ 50 % 
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 4** :
+  1. SQL ecrit dans `actions.php` et `prets.php` : les requêtes sur `equipements` et `prets` sont dispersee
+  2. 21 fonctions globales, chargees à la main avec `require` dans `index.php`
+  3. Aucune connexion  : n'importe qui peut enregistrer un prêt ou un retour
+- **Question à poser en début de séance 4** : comment regrouper le SQL dans des classes et les charger sans `require` à la main ? 
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | X |
+| Écrire une expression régulière simple | ☐ | ☐ | X | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | X |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | X | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | X | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
-- [ ] Tag `seance-03` créé et poussé
+- [X] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [X] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [X] Numéro ETU renseigné en tête de journal
+- [X] Journal placé dans `journal/seance-03/` du dépôt public
+- [X] Captures dans `journal/seance-03/captures/`
+- [X] Sources placées dans `seance-03/`, commits poussés
+- [X] Tag `seance-03` créé et poussé
